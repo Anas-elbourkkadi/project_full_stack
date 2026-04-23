@@ -1,12 +1,14 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 function Form() {
+    const navigate = useNavigate();
     const [form, setForm] = useState({
         name: "",
         email: "",
         password: "",
-        image: null, // 👈 زدنا image
+        image: null, 
     });
 
     const handleChange = (e) => {
@@ -16,7 +18,6 @@ function Form() {
         });
     };
 
-    // 👇 خاص input file handler بوحدو
     const handleImage = (e) => {
         setForm({
             ...form,
@@ -27,7 +28,6 @@ function Form() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // 👇 مهم: FormData للصورة
         const data = new FormData();
         data.append("name", form.name);
         data.append("email", form.email);
@@ -47,6 +47,7 @@ function Form() {
 
             console.log(res.data);
             alert("User created successfully");
+            navigate("/profile");
         } catch (error) {
             console.log(error);
         }

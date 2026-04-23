@@ -9,3 +9,5 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::post('/users', [UserController::class, 'store']);
+// Route::get('/profile', [UserController::class, 'index']);
+Route::get('/users', [UserController::class, 'index']);

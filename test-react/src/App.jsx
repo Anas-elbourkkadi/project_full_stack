@@ -1,13 +1,13 @@
-import IndexHome from './crud-opertions/index'
+import { BrowserRouter } from "react-router-dom";
+import IndexHome from "./crud-opertions";
 
 
 function App() {
-
   return (
-    <>
-     <IndexHome/>
-    </>
-  )
+    <BrowserRouter>
+      <IndexHome/>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

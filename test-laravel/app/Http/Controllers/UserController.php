@@ -7,7 +7,10 @@ use App\Models\User;
 
 class UserController extends Controller
 {
-    function index() {}
+    function index() {
+       $users= User::select('id', 'name', 'email', 'image')->get();
+       return response()->json($users);
+    }
     function store(Request $request)
     {
         $imageName = null;
@@ -23,7 +26,7 @@ class UserController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => $request->password,
-                'image'=>$request->image
+                'image'=>$imageName
             ]
         );
         return response()->json([
